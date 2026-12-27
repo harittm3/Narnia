@@ -16,7 +16,9 @@
         <br>
 
         <label for="usn">USN</label>
-        <input type="text" id="usn" name="usn" required>
+        <input type="text" id="usn" name="usn" required
+            pattern="\d[A-Za-z]{2}\d{2}[A-Za-z]{2}\d{3}"
+            title="Format: 1 digit, 2 letters, 2 digits, 2 letters, 3 digits">
         <br>
 
         <label for="email">Email</label>

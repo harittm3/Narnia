@@ -1,10 +1,18 @@
 from fastapi import APIRouter, Form
 from fastapi.responses import RedirectResponse
 from repositories.user_repository import add_user
+import sqlite3
+import re
 
 router = APIRouter()
 
 @router.post("/register")
 def register(name: str = Form(), username: str = Form(), email: str = Form(), usn: str = Form()):
-    add_user(username, name, email, usn)
+    usn = usn.upper()
+    if not re.fullmatch(r"your pattern here", usn):
+        return {"message": "Invalid USN"}
+    try:
+        add_user(username, name, email, usn)
+    except sqlite3.IntegrityError:
+        return {"message": "Pick another username"}
     return RedirectResponse("/fest", status_code=303)
