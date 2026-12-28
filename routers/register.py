@@ -9,7 +9,7 @@ router = APIRouter()
 @router.post("/register")
 def register(name: str = Form(), username: str = Form(), email: str = Form(), usn: str = Form()):
     usn = usn.upper()
-    if not re.fullmatch(r"your pattern here", usn):
+    if not re.fullmatch(r"\d[A-Za-z]{2}\d{2}[A-Za-z]{2}\d{3}", usn):
         return {"message": "Invalid USN"}
     try:
         add_user(username, name, email, usn)
