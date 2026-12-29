@@ -1,4 +1,4 @@
-#dot {
+.dot {
       width: 30px;
       height: 30px;
       border-radius: 25px;
@@ -7,4 +7,3 @@
       left: 100px;
       top: 100px;
     }
-    
